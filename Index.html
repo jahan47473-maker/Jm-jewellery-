@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JM Jewellery</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--surface:#fbf3e0;--hero:#4a0b18;--ink:#2a1216;--mute:#7a5f5f;--accent:#7a1226;--accent-ink:#fff;--gold:#c9a24a;--line:#ead9b0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0b0e;--surface:#2a1216;--hero:#4a0b18;--ink:#f6ead2;--mute:#c4a9a0;--accent:#c9a24a;--accent-ink:#3a0a14;--gold:#d9b865;--line:#4a2a2f}}
+:root[data-theme="dark"]{--bg:#1a0b0e;--surface:#2a1216;--hero:#4a0b18;--ink:#f6ead2;--mute:#c4a9a0;--accent:#c9a24a;--accent-ink:#3a0a14;--gold:#d9b865;--line:#4a2a2f}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.bar{background:#5a0c1a;color:#f3dc9a;text-align:center;font-size:13px;padding:7px 12px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font:600 28px/1 "Cormorant Garamond",serif;letter-spacing:.02em}
+.logo span{color:var(--gold)}
+nav ul{list-style:none;display:flex;gap:26px;margin:0;padding:0;font-size:15px}
+nav a:hover{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:13px 28px;font-weight:500;font-size:15px;border:0;cursor:pointer;border-radius:2px}
+.hero{background:radial-gradient(circle at 75% 40%,#8c1a2e,#4a0b18 70%);color:#fff;overflow:hidden}.hero h1{color:#f3dc9a}.hero .btn{background:linear-gradient(135deg,#f6e2a0,#c9a24a);color:#3a0a14}
+.hero-in{max-width:1180px;margin:auto;padding:70px 20px;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+h1{font:500 clamp(44px,7vw,84px)/1 "Cormorant Garamond",serif;margin:0 0 20px;letter-spacing:-.01em}
+.hero p{font-size:18px;max-width:30ch;margin:0 0 28px}
+.hero svg{width:100%;max-width:440px;justify-self:center}
+h2{font:500 clamp(30px,4vw,44px)/1.1 "Cormorant Garamond",serif;margin:0 0 8px}
+section{max-width:1180px;margin:auto;padding:64px 20px}
+.sub{color:var(--mute);margin:0 0 32px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.col{background:var(--surface);aspect-ratio:3/4;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;transition:background .2s}
+.col:hover{background:#f5e6bf}.col{border:1px solid var(--line)}
+.col svg{position:absolute;inset:0 0 auto 0;width:100%;height:70%}
+.col b{font:500 22px/1.2 "Cormorant Garamond",serif;position:relative}
+.col small{color:var(--mute);position:relative}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{background:none;border:1px solid var(--line);color:var(--ink);padding:8px 18px;font:inherit;font-size:14px;cursor:pointer;border-radius:30px}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card .img{background:var(--surface);aspect-ratio:1;display:grid;place-items:center}
+.card svg{width:60%}
+.card h3{font:500 20px/1.2 "Cormorant Garamond",serif;margin:12px 0 2px}
+.card p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.card a{font-size:14px;color:var(--accent);border-bottom:1px solid currentColor}
+.trust{background:var(--surface)}
+.trust ul{max-width:1180px;margin:auto;padding:22px 20px;list-style:none;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.how h3{font:500 22px "Cormorant Garamond",serif;margin:0 0 4px}
+.how p{margin:0;color:var(--mute)}
+.contact{background:var(--accent);color:var(--accent-ink)}
+.contact section{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.contact .btn{background:var(--accent-ink);color:var(--accent)}
+footer{padding:28px 20px;text-align:center;font-size:14px;color:var(--mute)}
+@media (max-width:820px){nav ul{display:none}.hero-in{grid-template-columns:1fr;padding:44px 20px}.hero svg{max-width:260px;order:-1}.cols,.grid{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a0"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8f6a22"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4304f"/><stop offset="1" stop-color="#6b0f1f"/></linearGradient></defs></svg>
+<div class="bar">Delivery all over Bangladesh · Order via Messenger · Pay with bKash</div>
+<header><div class="nav">
+<a class="logo" href="#top">JM <span>Jewellery</span></a>
+<nav aria-label="Main"><ul>
+<li><a href="#shop">Shop All</a></li><li><a href="#shop" data-f="Necklace">Necklace</a></li><li><a href="#shop" data-f="Earrings">Earrings</a></li><li><a href="#shop" data-f="Rings">Rings</a></li><li><a href="#shop" data-f="Bangles">Bangles</a></li><li><a href="#contact">Contact Us</a></li>
+</ul></nav>
+<a class="btn" href="https://www.facebook.com/share/1F4cYrBEFS/" style="padding:9px 18px">Message us</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="hero-in">
+<div>
+<h1>Elegance That Speaks. Beauty That Lasts.</h1>
+<p>Discover our exclusive jewellery collection.</p>
+<a class="btn" href="#shop">Shop now</a>
+</div>
+<svg viewBox="0 0 300 300" role="img" aria-label="Gold necklace with ruby pendant"><path d="M40 40 Q150 250 260 40" fill="none" stroke="url(#g)" stroke-width="4"/><path d="M66 62 Q150 200 234 62" fill="none" stroke="url(#g)" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M150 188v22" stroke="url(#g)" stroke-width="4"/><path d="M150 206c-34 0-40 36-22 58 10 12 22 20 22 20s12-8 22-20c18-22 12-58-22-58z" fill="url(#g)"/><path d="M150 218c-22 0-26 24-14 38 6 8 14 13 14 13s8-5 14-13c12-14 8-38-14-38z" fill="url(#r)"/><circle cx="144" cy="236" r="4" fill="#fff" opacity=".6"/></svg>
+</div></div>
+
+<section id="collections">
+<h2>Our collections</h2><p class="sub">Four ways to find your piece.</p>
+<div class="cols">
+<a class="col" href="#shop" data-f="Necklace"><svg viewBox="0 0 120 90"><path d="M20 12 Q60 84 100 12" fill="none" stroke="url(#g)" stroke-width="3"/><path d="M60 62c-10 0-12 10-6 16 3 3 6 6 6 6s3-3 6-6c6-6 4-16-6-16z" fill="url(#r)" stroke="url(#g)" stroke-width="2"/></svg><b>Luxury Necklace</b><small>Shop necklaces</small></a>
+<a class="col" href="#shop" data-f="Earrings"><svg viewBox="0 0 120 90"><circle cx="38" cy="10" r="4" fill="url(#g)"/><path d="M22 34a16 16 0 0 1 32 0z" fill="url(#g)"/><path d="M26 38h24l-4 18H30z" fill="url(#g)"/><circle cx="38" cy="66" r="6" fill="url(#r)"/><circle cx="82" cy="10" r="4" fill="url(#g)"/><path d="M66 34a16 16 0 0 1 32 0z" fill="url(#g)"/><path d="M70 38h24l-4 18H74z" fill="url(#g)"/><circle cx="82" cy="66" r="6" fill="url(#r)"/></svg><b>Elegant Earrings</b><small>Shop earrings</small></a>
+<a class="col" href="#shop" data-f="Rings"><svg viewBox="0 0 120 90"><circle cx="60" cy="54" r="22" fill="none" stroke="url(#g)" stroke-width="6"/><path d="M50 22l10-10 10 10-10 14z" fill="url(#r)" stroke="url(#g)" stroke-width="2"/></svg><b>Premium Rings</b><small>Shop rings</small></a>
+<a class="col" href="#shop" data-f="Bangles"><svg viewBox="0 0 120 90"><ellipse cx="52" cy="45" rx="34" ry="28" fill="none" stroke="url(#g)" stroke-width="7"/><ellipse cx="68" cy="45" rx="34" ry="28" fill="none" stroke="url(#r)" stroke-width="4"/><ellipse cx="68" cy="45" rx="34" ry="28" fill="none" stroke="url(#g)" stroke-width="1.5" stroke-dasharray="1 5" stroke-linecap="round"/></svg><b>Beautiful Bangles</b><small>Shop bangles</small></a>
+</div></section>
+
+<div class="trust"><ul><li>Delivery all over Bangladesh</li><li>Order via Messenger</li><li>Pay with bKash</li></ul></div>
+
+<section id="shop">
+<h2>Shop all</h2><p class="sub">Tap a piece to ask about it on Messenger.</p>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="how">
+<h2>How to order</h2><p class="sub">Simple, and no account needed.</p>
+<div class="how">
+<div><h3>Choose a piece</h3><p>Browse the collection and tap “Order on Messenger” on the one you like.</p></div>
+<div><h3>Confirm in Messenger</h3><p>Send us the item, your name, address and phone number.</p></div>
+<div><h3>Pay with bKash</h3><p>Send money to our bKash Personal number <b>01979600026</b>, then send us the transaction ID. We deliver after payment.</p></div>
+</div></section>
+</main>
+
+<div class="contact" id="contact"><section>
+<div><h2>Contact us</h2><p style="margin:0">Questions about sizes, prices or delivery? Message us on Facebook.<br>bKash (Personal): 01979600026</p></div>
+<a class="btn" href="https://www.facebook.com/share/1F4cYrBEFS/">Chat on Messenger</a>
+</section></div>
+
+<footer>JM Jewellery | Delivery all over Bangladesh | Order via Messenger / Payment with bKash</footer>
+
+<script>
+var P=[["Necklace","Luxury Necklace","Pendant chain"],["Necklace","Drop Necklace","Layered chain"],["Earrings","Elegant Earrings","Hoop pair"],["Earrings","Drop Earrings","Long drop pair"],["Rings","Premium Ring","Stone setting"],["Rings","Classic Ring","Plain band"],["Bangles","Beautiful Bangle","Single bangle"],["Bangles","Twin Bangles","Set of two"]];
+var S={};
+document.querySelectorAll(".col[data-f]").forEach(function(c){S[c.dataset.f]=c.querySelector("svg").outerHTML});
+var cur="All",tabs=document.getElementById("tabs"),grid=document.getElementById("grid");
+function render(){
+tabs.innerHTML=["All","Necklace","Earrings","Rings","Bangles"].map(function(c){return '<button class="tab" aria-pressed="'+(c===cur)+'" data-c="'+c+'">'+c+'</button>'}).join("");
+grid.innerHTML=P.filter(function(p){return cur==="All"||p[0]===cur}).map(function(p){
+var m="https://www.facebook.com/share/1F4cYrBEFS/";
+return '<article class="card"><div class="img">'+S[p[0]]+'</div><h3>'+p[1]+'</h3><p>'+p[2]+'</p><a href="'+m+'">Order on Messenger</a></article>'}).join("");}
+tabs.addEventListener("click",function(e){var c=e.target.dataset.c;if(c){cur=c;render()}});
+document.querySelectorAll("[data-f]").forEach(function(a){a.addEventListener("click",function(){cur=a.dataset.f;render()})});
+render();
+</script>
+</body>
+</html>
